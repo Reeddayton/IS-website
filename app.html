@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip Split Calculator | Reed Dayton</title>
+  <style>
+    body{margin:0;background:#efeae1;color:#1f2937;font:16px/1.5 Arial,sans-serif}.nav{background:#0d2622;padding:1rem;text-align:center}.nav a{color:#5eead4;margin:0 .75rem}.card{max-width:620px;margin:3rem auto;padding:2rem;background:#fff;border-radius:12px;box-shadow:0 5px 20px #0002}h1{font-family:Georgia,serif;color:#0f766e}label{display:block;margin:1rem 0 .3rem}input{box-sizing:border-box;width:100%;padding:.7rem;font:inherit;border:1px solid #94a3b8;border-radius:5px}button{margin-top:1rem;padding:.75rem 1rem;background:#0f766e;color:white;border:0;border-radius:5px;font:inherit;cursor:pointer}#result{font-size:1.2rem;font-weight:bold;margin-top:1rem}@media(max-width:700px){.card{margin:1rem;padding:1.25rem}}
+  </style>
+</head>
+<body>
+  <nav class="nav"><a href="index.html">Résumé</a><a href="contact-sheet.html">Costa Rica Story</a></nav>
+  <main class="card"><h1>Group Trip Cost Split</h1><p>Estimate each person’s share of a shared trip expense.</p>
+    <label for="total">Total cost ($)</label><input id="total" type="number" min="0" step="0.01" placeholder="250.00">
+    <label for="people">Number of people</label><input id="people" type="number" min="1" step="1" placeholder="4">
+    <button id="calculate" type="button">Calculate each share</button><p id="result" aria-live="polite">Enter the cost and group size.</p>
+  </main>
+  <script>
+    document.getElementById('calculate').addEventListener('click', function () {
+      const total = Number(document.getElementById('total').value);
+      const people = Number(document.getElementById('people').value);
+      const result = document.getElementById('result');
+      if (!Number.isFinite(total) || total < 0 || !Number.isInteger(people) || people < 1) {
+        result.textContent = 'Enter a cost of at least $0 and a whole number of people greater than zero.';
+        return;
+      }
+      result.textContent = 'Each person pays $' + (total / people).toFixed(2) + '.';
+    });
+  </script>
+</body>
+</html>
